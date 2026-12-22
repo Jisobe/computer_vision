@@ -1,8 +1,47 @@
-# JenniferIsobe-CS898BA-Project1
+# Computer Vision: From Edge Detection to a CNN Fish Classifier
+
+**Three homework projects that follow one image from a dark doorbell photo, through edge detection and segmentation, to a CNN trained from scratch that tells six fish species apart.**
+
+![Python](https://img.shields.io/badge/python-3.14-3776AB?logo=python&logoColor=white)
+![OpenCV](https://img.shields.io/badge/OpenCV-image%20processing-5C3EE8?logo=opencv&logoColor=white)
+![NumPy](https://img.shields.io/badge/NumPy-arrays-013243?logo=numpy&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-custom%20CNN-EE4C2C?logo=pytorch&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-metrics-F7931E?logo=scikitlearn&logoColor=white)
+![SciPy](https://img.shields.io/badge/SciPy-stats-8CAAE6?logo=scipy&logoColor=white)
+![Matplotlib](https://img.shields.io/badge/Matplotlib-plots-11557C)
+![uv](https://img.shields.io/badge/uv-package%20manager-DE5FE9?logo=uv&logoColor=white)
+![Status: completed coursework](https://img.shields.io/badge/status-completed%20coursework-lightgrey)
+
+> [!NOTE]
+> Completed coursework, Summer 2026. Built for CS 898BA Computer Vision at Wichita State University. The repo is no longer maintained. The doorbell image (`original.png`) and the `Fish/` dataset were provided by the course. Everything else is my own work.
+
+## At a Glance
+
+| Homework | The task | What I built | Result |
+| --- | --- | --- | --- |
+| **1. Image analysis** | Clean up a dark doorbell photo of an "alien" | Channel stats, 7 color spaces, affine transforms, Gaussian blur, and 4 edge detectors compared across every combination | Sobel gave the best edges overall, with Prewitt close behind |
+| **2. Segmentation** | Cut the figure out of the background | Otsu, adaptive thresholding and K-means, scored against a hand-made ground truth mask | Adaptive thresholding was best (IoU 0.23, Dice 0.38) |
+| **3. Classification** | Identify six fish species from photos | A CNN built from scratch in PyTorch, with augmentation and a 36-config grid search | **91.7%** test accuracy (baseline), 90.3% (tuned) |
+
+| HW1: the starting image | HW1: four edge detectors on the HSV image |
+| --- | --- |
+| ![The dark doorbell camera image of a figure walking across a lawn at dusk, used as the input for HW1 and HW2](screenshots/hw1-doorbell-image.jpg) | ![The HSV version of the image run through Sobel, Prewitt, Canny and Laplacian edge detection](screenshots/hw1-edge-detection.png) |
+
+**HW2: three segmentation methods scored against a ground truth mask**
+
+![Segmentation summary: the original and normalized images, a hand-made ground truth mask, and the Otsu, adaptive thresholding and K-means masks with their IoU and Dice scores](screenshots/hw2-segmentation-summary.png)
+
+**HW3: training curves for the baseline and tuned models, plus the tuned model's test confusion matrix**
+
+![Loss and accuracy curves for the baseline and optimized fish classifiers, and the optimized model's test confusion matrix across six species](screenshots/hw3-training-and-confusion.png)
+
+> [!TIP]
+> The most interesting HW3 finding: the grid-search "optimized" model scored slightly *worse* on the test set than the baseline. Picking hyperparameters on a small validation set alone led to overfitting. See [HW3 Qualitative Analysis](#hw3-qualitative-analysis) for the discussion.
 
 ## Table of Contents
 
-- [JenniferIsobe-CS898BA-Project1](#jenniferisobe-cs898ba-project1)
+- [Computer Vision: From Edge Detection to a CNN Fish Classifier](#computer-vision-from-edge-detection-to-a-cnn-fish-classifier)
+  - [At a Glance](#at-a-glance)
   - [Table of Contents](#table-of-contents)
   - [Homework 1](#homework-1)
     - [Code Explanation](#code-explanation)
@@ -82,9 +121,9 @@
     - [Baseline vs. Optimized — Comparison](#baseline-vs-optimized--comparison)
     - [HW3 Plots](#hw3-plots)
 
-This repository was completed as part of CS898BA and serves as an introduction to image analysis and processing using Python and OpenCV.
+This repository was completed as part of CS 898BA and serves as an introduction to image analysis and processing using Python and OpenCV.
 
-The AI_LOG directory provides a history of interactions with AI that were used as part of the development of this repo.
+[`AI_LOG.md`](AI_LOG.md) provides a history of interactions with AI that were used as part of the development of this repo.
 
 ## Homework 1
 
@@ -413,9 +452,9 @@ if sample_number in readme_plots:
 
 ### Running the program
 
-Open a terminal and clone to repository to your local machine: `git clone https://github.com/Jisobe/JenniferIsobe-CS898BA-Project1.git`
+Open a terminal and clone to repository to your local machine: `git clone https://github.com/Jisobe/computer_vision.git`
 
-Change directories into the project: `cd JenniferIsobe-CS898BA-Project1`
+Change directories into the project: `cd computer_vision`
 
 Run the following in the terminal to run the script: `uv run script.py`
 
@@ -684,9 +723,9 @@ A 20x10 plot is created using a 2x4 grid. The grid is filled in with the origina
 
 #### Running HW2 Script
 
-Open a terminal and clone to repository to your local machine: `git clone https://github.com/Jisobe/JenniferIsobe-CS898BA-Project1.git`
+Open a terminal and clone to repository to your local machine: `git clone https://github.com/Jisobe/computer_vision.git`
 
-Change directories into the project: `cd JenniferIsobe-CS898BA-Project1`
+Change directories into the project: `cd computer_vision`
 
 Run the following in the terminal to run the script: `uv run hw2_script.py`
 
@@ -1515,9 +1554,9 @@ Coordinates the evaluation using the functions defined above.
 
 #### Running HW3 Script
 
-Open a terminal and clone to repository to your local machine: `git clone https://github.com/Jisobe/JenniferIsobe-CS898BA-Project1.git`
+Open a terminal and clone to repository to your local machine: `git clone https://github.com/Jisobe/computer_vision.git`
 
-Change directories into the project: `cd JenniferIsobe-CS898BA-Project1`
+Change directories into the project: `cd computer_vision`
 
 Run the following in the terminal to run the training script: `uv run train.py`
 
